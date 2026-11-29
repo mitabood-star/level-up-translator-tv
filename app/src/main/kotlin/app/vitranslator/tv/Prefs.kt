@@ -47,6 +47,15 @@ class Prefs(c: Context) {
         get() = p.getString("play_input", "") ?: ""
         set(inputId) = p.edit().putString("play_input", inputId).apply()
 
+    /**
+     * This TV's web engine is too old for the page and the PC's page never ran on it: the PC or phone
+     * app is one from before the page made for old browsers (it says `legacy_page` now). False until
+     * a page was tried, and again as soon as one runs.
+     */
+    var oldEngineFails: Boolean
+        get() = p.getBoolean("old_engine_fails", false)
+        set(v) = p.edit().putBoolean("old_engine_fails", v).apply()
+
     /** The app's language (a tag from Lang.ALL), or "" for the TV's own. */
     var language: String
         get() = p.getString("language", "") ?: ""

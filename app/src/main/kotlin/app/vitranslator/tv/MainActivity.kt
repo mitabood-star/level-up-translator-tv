@@ -40,6 +40,7 @@ class MainActivity : Activity() {
     private lateinit var playHere: Button
     private lateinit var playWhy: TextView
     private lateinit var oldWebView: LinearLayout
+    private val engineOld by lazy { Compat.webView(this).tooOld }
     private lateinit var language: Button
     private lateinit var update: Button
     private var inputs: List<Inputs.Input> = emptyList()
@@ -162,7 +163,9 @@ class MainActivity : Activity() {
         oldWebView = column().apply {
             background = Look.card(this@MainActivity)
             setPadding(dp(28), dp(18), dp(28), dp(18))
-            visibility = if (engine.tooOld) View.VISIBLE else View.GONE
+            // only when the PC's page didn't run on it (a PC or phone app from before the page made for
+            // old browsers); refresh() keeps it up to date
+            visibility = if (engine.tooOld && prefs.oldEngineFails) View.VISIBLE else View.GONE
         }
         oldWebView.addView(Look.text(this, getString(R.string.webview_old), 17f, 400, Look.WARN), wrap())
         oldWebView.addView(Look.text(this, getString(R.string.webview_how), 14f, 400, Look.TEXT).apply { setPadding(0, dp(8), 0, 0) }, wrap())
@@ -273,6 +276,7 @@ class MainActivity : Activity() {
 
     /** The connection light and text, the permission card, and the overlay kept running. */
     private fun refresh() {
+        oldWebView.visibility = if (engineOld && prefs.oldEngineFails) View.VISIBLE else View.GONE
         val allowed = Compat.canDrawOverlays(this)
         permission.visibility = if (allowed) View.GONE else View.VISIBLE
         // the way without the permission: once connected (it plays the game with the translations over it)

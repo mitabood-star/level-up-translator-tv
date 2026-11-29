@@ -57,6 +57,10 @@ class TvPage(
     @Volatile
     private var pinged = false
 
+    /** Whether the page ever said it's alive since it was shown (it ran on this TV's web engine). */
+    @Volatile
+    private var ran = false
+
     /** When the PC or phone was last heard from (the page or this app's own asking), whether ever, and whether the page talks. */
     @Volatile
     private var heardAt = 0L
@@ -125,6 +129,8 @@ class TvPage(
                 val now = SystemClock.elapsedRealtime()
                 aliveAt = now
                 pinged = true
+                if (!ran && oldWebView) prefs.oldEngineFails = false
+                ran = true
                 talks = true
                 heardAt = now
                 heard = true
@@ -269,7 +275,11 @@ class TvPage(
         val limit = noteFor ?: Long.MAX_VALUE
         val silent = now - heardAt - (if (talks) WAIT_TALKS_MS else WAIT_MS)
         val waiting = heard && silent > 0 && silent < limit
-        val old = oldWebView && now - startedAt < limit
+        // an old web engine: the PC or phone app gives it the page made for old browsers, which runs
+        // (it says it's alive); only one that never ran there gets the note, after a moment to load
+        val tried = startedAt != 0L && now - startedAt > OLD_GRACE_MS
+        if (oldWebView && tried && !ran && !prefs.oldEngineFails) prefs.oldEngineFails = true
+        val old = oldWebView && tried && !ran && now - startedAt - OLD_GRACE_MS < limit
         waitingNote.visibility = if (waiting) View.VISIBLE else View.GONE
         oldNote.visibility = if (old) View.VISIBLE else View.GONE
         main.postDelayed(notes, NOTES_MS)
@@ -290,6 +300,9 @@ class TvPage(
 
         /** the same, for a PC app whose page doesn't say so (this app asks every CHECK_MS, an answer may take 6 s) */
         private const val WAIT_MS = 25_000L
+
+        /** how long a page on an old web engine has to say it's alive before the "too old" note */
+        private const val OLD_GRACE_MS = 15_000L
 
         /** how often the notes are looked at */
         private const val NOTES_MS = 1000L

@@ -83,7 +83,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         brand.addView(ImageView(this).apply { setImageResource(R.mipmap.ic_launcher) }, LinearLayout.LayoutParams(dp(64), dp(64)))
-        brand.addView(Look.text(this, "VI TRANSLATOR", 44f, 800, Look.TEXT).also { Look.sunset(it) })
+        brand.addView(Look.text(this, "LEVEL UP TRANSLATOR", 44f, 800, Look.TEXT).also { Look.sunset(it) })
         col.addView(brand, wrap())
         col.addView(Look.line(this), LinearLayout.LayoutParams(dp(520), dp(3)).apply {
             topMargin = dp(10)

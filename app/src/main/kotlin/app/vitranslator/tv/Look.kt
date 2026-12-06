@@ -20,14 +20,14 @@ import kotlin.math.roundToInt
 
 /** The desktop app's Vice City look (its dark theme): night purple, a sunset gradient, neon teal. */
 object Look {
-    const val BG = 0xFF0F0B17.toInt()
-    const val BG_GLOW = 0xFF3A1236.toInt()
-    const val PANEL = 0xFF20182B.toInt()
-    const val TEXT = 0xFFF1EBF8.toInt()
-    const val MUTED = 0xFFA193B5.toInt()
-    const val PINK = 0xFFFF5AA5.toInt()
-    const val ORANGE = 0xFFFF9A4A.toInt()
-    const val NEON = 0xFF3EF0D8.toInt()
+    const val BG = 0xFF080A08.toInt()
+    const val BG_GLOW = 0xFF142508.toInt()
+    const val PANEL = 0xFF151A15.toInt()
+    const val TEXT = 0xFFF5F5F5.toInt()
+    const val MUTED = 0xFF9DA99D.toInt()
+    const val PINK = 0xFFAAFF00.toInt()
+    const val ORANGE = 0xFF45D900.toInt()
+    const val NEON = 0xFFAAFF00.toInt()
     const val WARN = 0xFFFFB35C.toInt()
 
     private var fonts: Triple<Typeface, Typeface, Typeface>? = null
@@ -54,7 +54,7 @@ object Look {
     }
 
     /** The screen: night sky fading to a sunset glow at the bottom. */
-    fun background(): Drawable = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(BG, BG, 0xFF1C1030.toInt(), BG_GLOW))
+    fun background(): Drawable = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(BG, BG, 0xFF101A0C.toInt(), BG_GLOW))
 
     fun text(c: Context, s: CharSequence, sp: Float, weight: Int, color: Int) = TextView(c).apply {
         text = s
@@ -71,7 +71,7 @@ object Look {
         val w = max(1f, t.paint.measureText(t.text.toString()))
         val left = t.paddingLeft.toFloat()
         t.paint.shader = LinearGradient(left, 0f, left + w, 0f, PINK, ORANGE, Shader.TileMode.CLAMP)
-        t.setShadowLayer(dp(t.context, 14f).toFloat(), 0f, 0f, 0x88FF5AA5.toInt())
+        t.setShadowLayer(dp(t.context, 14f).toFloat(), 0f, 0f, 0x88AAFF00.toInt())
     }
 
     /** Neon: the colour with a glow of itself. */
@@ -89,7 +89,7 @@ object Look {
 
     /** A thin sunset line, like the desktop app's header. */
     fun line(c: Context) = View(c).apply {
-        background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0x00FF5AA5, PINK, ORANGE, 0x00FF9A4A))
+        background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0x00AAFF00, PINK, ORANGE, 0x0045D900))
     }
 
     /** A pill button: dark with a pink edge, and the sunset gradient when the remote is on it. */
@@ -98,7 +98,7 @@ object Look {
         isAllCaps = false
         typeface = font(c, 650)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-        setTextColor(ColorStateList(arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()), intArrayOf(Color.WHITE, TEXT)))
+        setTextColor(ColorStateList(arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()), intArrayOf(Color.BLACK, TEXT)))
         // a full pill whatever the button's height (a radius over half the height is drawn as a half circle)
         val h = dp(c, 60f)
         val r = dp(c, 500f).toFloat()
@@ -106,7 +106,7 @@ object Look {
         val off = GradientDrawable().apply {
             setColor(PANEL)
             cornerRadius = r
-            setStroke(dp(c, 2f), 0x66FF5AA5)
+            setStroke(dp(c, 2f), 0x66AAFF00)
         }
         background = StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_focused), on)
@@ -126,9 +126,9 @@ object Look {
 
     /** A rounded dark card. */
     fun card(c: Context): Drawable = GradientDrawable().apply {
-        setColor(0xCC17111F.toInt())
+        setColor(0xCC101510.toInt())
         cornerRadius = dp(c, 18f).toFloat()
-        setStroke(dp(c, 1f), 0xFF2F2440.toInt())
+        setStroke(dp(c, 1f), 0xFF34452A.toInt())
     }
 
     /** A small round dot (the connection light). */

@@ -97,6 +97,7 @@ jobs:
           cp "$APK" "out/vi-translator-android-tv-$VERSION.apk"
           cp "$AAB" "out/vi-translator-android-tv-$VERSION.aab"
           cp "$APK" "out/vi-translator-android-tv-latest.apk"
+          cp "$APK" "out/LEVEL-UP-Translator-TV.apk"
           rm -f "$ANDROID_KEYSTORE"
           ls -l out
 
@@ -123,4 +124,4 @@ jobs:
           V: ${{ needs.check.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "VI Translator for Android TV $V" --generate-notes --verify-tag
+            --title "LEVEL UP Translator Android TV $V" --generate-notes --verify-tag

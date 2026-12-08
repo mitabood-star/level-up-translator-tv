@@ -3,7 +3,7 @@ name: LEVEL UP TV Build
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, level-up-v1.2.0]
 
 permissions:
   contents: read

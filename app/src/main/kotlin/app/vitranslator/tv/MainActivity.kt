@@ -65,7 +65,26 @@ class MainActivity : Activity() {
         super.onCreate(saved)
         prefs = Prefs(this)
 
-        val root = FrameLayout(this).apply { background = Look.background() }
+        val root = FrameLayout(this).apply {
+            background = Look.background()
+
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.drawable.tv_background)
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            ))
+
+            addView(View(this@MainActivity).apply {
+                setBackgroundColor(0x6608091B)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            ))
+        }
         // (scrolls when the cards don't fit: an old TV with no setting for the permission shows both)
         val scroll = ScrollView(this).apply {
             isFillViewport = true
